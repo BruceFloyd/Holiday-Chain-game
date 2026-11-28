@@ -1,0 +1,16 @@
+{
+  "name": "holiday-chain-game",
+  "version": "0.1.0",
+  "description": "Holiday Chain: a mobile-first marble-chain game. Plain HTML, CSS, and ES modules with no dependencies.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node test/e2e.mjs",
+    "serve": "npx serve ."
+  },
+  "devDependencies": {
+    "playwright": "^1.61.1"
+  }
+}

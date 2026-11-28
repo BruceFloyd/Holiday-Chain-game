@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5ead3">
+<title>Holiday Chain</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231f4d3a'/%3E%3Cpath d='M24 6l5 12.500 13.500 1-10.400 8.600 3.300 13.100L24 34l-11.400 7.200 3.300-13.100L5.500 19.500l13.500-1z' fill='%23f0c04a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Original icon set. Each icon has its own silhouette and its own main colour. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-snowflake" viewBox="0 0 48 48">
+    <circle cx="24" cy="5.5" r="2.6" fill="none" stroke="#b9892a" stroke-width="1.6"/>
+    <rect x="19.5" y="7" width="9" height="6" rx="1.5" fill="#c9962b"/>
+    <circle cx="24" cy="29" r="16" fill="#3d6c8e"/>
+    <path d="M24 18v22M14.5 23.5l19 11M33.5 23.5l-19 11" stroke="#fbf5e6" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M21.5 20.5 24 23l2.5-2.5M21.5 37.5 24 35l2.5 2.5" fill="none" stroke="#fbf5e6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="i-tree" viewBox="0 0 48 48">
+    <rect x="20.5" y="40" width="7" height="7" rx="1" fill="#6b4226"/>
+    <path d="M24 3 34 17h-5l9 12h-6l10 13H6l10-13h-6l9-12h-5z" fill="#1f5a3f"/>
+    <circle cx="24" cy="5" r="2.6" fill="#c9962b"/>
+    <circle cx="20" cy="24" r="1.7" fill="#f5ead3"/><circle cx="28" cy="34" r="1.7" fill="#f5ead3"/><circle cx="17" cy="37" r="1.7" fill="#c9962b"/><circle cx="27" cy="16" r="1.5" fill="#c9962b"/>
+  </symbol>
+  <symbol id="i-cane" viewBox="0 0 48 48">
+    <path d="M31 42V17a8.5 8.5 0 0 0-17 0v4" fill="none" stroke="#6e1020" stroke-width="10.5" stroke-linecap="round"/>
+    <path d="M31 42V17a8.5 8.5 0 0 0-17 0v4" fill="none" stroke="#b3213a" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M31 39V17a8.5 8.5 0 0 0-17 0v2" fill="none" stroke="#fbf5e6" stroke-width="7.5" stroke-dasharray="4.5 7.5" stroke-dashoffset="-3"/>
+  </symbol>
+  <symbol id="i-stocking" viewBox="0 0 48 48">
+    <path d="M16 10h15v15c0 2 1 3.200 2.800 4.200l4 2.300c5.500 3.200 3.300 12.500-3 12.500H21.500c-3.200 0-5.500-2.300-5.500-5.500z" fill="#d49a26" stroke="#8a5f10" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M34 44c5.800-.3 8-8.500 3.800-11.900-3 .5-5.500 3.300-5.500 6.900 0 2 .6 3.700 1.700 5z" fill="#9b1b30"/>
+    <rect x="13.500" y="4" width="20" height="9" rx="3.500" fill="#fbf5e6" stroke="#9b1b30" stroke-width="2"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 48 48">
+    <path d="M24 4l5.300 13.200 14.200 1-10.900 9.100 3.500 13.800L24 33.500l-12.100 7.600 3.500-13.800L4.500 18.200l14.200-1z" fill="#f0c04a" stroke="#a87412" stroke-width="1.6" stroke-linejoin="round"/>
+    <text x="24" y="29" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="10.5" font-weight="700" fill="#7d1426">×2</text>
+  </symbol>
+  <symbol id="i-holly" viewBox="0 0 48 48">
+    <path d="M23 27C12 27 5 20 3 9c4 2 5 0 8 0 2 3 5 2 7 4 3 3 5 8 5 14z" fill="#6fb884" stroke="#2c6b45" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M25 27c11 0 18-7 20-18-4 2-5 0-8 0-2 3-5 2-7 4-3 3-5 8-5 14z" fill="#6fb884" stroke="#2c6b45" stroke-width="1.4" stroke-linejoin="round"/>
+    <circle cx="18.500" cy="34" r="6" fill="#d8344a"/><circle cx="29.500" cy="34" r="6" fill="#d8344a"/><circle cx="24" cy="26.500" r="6" fill="#e2485c"/>
+    <circle cx="22" cy="24.500" r="1.500" fill="#fbe3e6"/><circle cx="16.500" cy="32" r="1.300" fill="#fbe3e6"/><circle cx="27.500" cy="32" r="1.300" fill="#fbe3e6"/>
+  </symbol>
+  <symbol id="i-bell" viewBox="0 0 48 48">
+    <circle cx="24" cy="40.500" r="4" fill="#a87412"/>
+    <path d="M24 4c-2.200 0-3.500 1.600-3.500 3.500C14 9.500 11 15 11 22v8l-5 7.500h36L37 30v-8c0-7-3-12.500-9.500-14.500C27.500 5.600 26.200 4 24 4z" fill="#f0c04a" stroke="#a87412" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M12 30h24" stroke="#a87412" stroke-width="1.6"/>
+  </symbol>
+</svg>
+
+<main class="app">
+
+  <section id="screen-start" class="screen card-screen">
+    <div class="greeting">
+      <div class="garland" aria-hidden="true">
+        <svg><use href="#i-tree"/></svg><svg><use href="#i-cane"/></svg><svg><use href="#i-snowflake"/></svg><svg><use href="#i-stocking"/></svg>
+      </div>
+      <p class="eyebrow">Season&rsquo;s greetings</p>
+      <h1>Holiday Chain</h1>
+      <p class="rule" aria-hidden="true">&#10022;</p>
+      <p class="instruction">Drag through 3 or more matching icons. Make longer chains to earn boosters.</p>
+      <button id="btn-play" class="btn" type="button">Play</button>
+    </div>
+  </section>
+
+  <section id="screen-game" class="screen" hidden>
+    <header class="hud">
+      <div class="stat"><span class="label">Score</span><span id="hud-score" class="value">0</span></div>
+      <div id="hud-star" class="stat star-stat" hidden>
+        <span class="label">Star &times;2</span><span id="hud-star-time" class="value">8.0s</span>
+        <span class="bar"><span id="hud-star-bar"></span></span>
+      </div>
+      <div class="stat" id="hud-moves-box"><span class="label">Moves Left</span><span id="hud-moves" class="value">15</span></div>
+    </header>
+
+    <p id="preview" class="preview" aria-hidden="true">&nbsp;</p>
+
+    <div class="board-wrap">
+      <div id="board" class="board" aria-label="Game board. Drag through matching icons to make a chain. Tap a booster to use it.">
+        <div id="pieces"></div>
+        <svg id="chain-line" aria-hidden="true"><polyline fill="none"/></svg>
+      </div>
+      <div id="toasts" class="toasts" aria-hidden="true"></div>
+    </div>
+
+    <p class="legend">
+      <span><svg><use href="#i-star"/></svg>8+ Star</span>
+      <span><svg><use href="#i-holly"/></svg>10+ Holly, +1 move</span>
+      <span><svg><use href="#i-bell"/></svg>15+ Bell, +1 move</span>
+    </p>
+    <p id="announcer" class="sr-only" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="screen-results" class="screen card-screen" hidden>
+    <div class="greeting">
+      <p class="eyebrow">Round over</p>
+      <h2>Final Score</h2>
+      <p id="res-score" class="big-score">0</p>
+      <p id="res-new" class="new-best" hidden>New personal best!</p>
+      <p class="rule" aria-hidden="true">&#10022;</p>
+      <p class="best">Personal best: <strong id="res-best">0</strong></p>
+      <button id="btn-again" class="btn" type="button">Play Again</button>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="src/ui.js"></script>
+</body>
+</html>
