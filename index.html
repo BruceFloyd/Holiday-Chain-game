@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5ead3">
+<meta name="robots" content="noindex">
+<meta name="description" content="Holiday Chain: drag through 3 or more matching holiday icons to make chains and earn boosters. Free, in your browser, on phone or desktop.">
 <title>Holiday Chain</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%231f4d3a'/%3E%3Cpath d='M24 6l5 12.500 13.500 1-10.400 8.600 3.300 13.100L24 34l-11.400 7.200 3.300-13.100L5.500 19.500l13.500-1z' fill='%23f0c04a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
@@ -68,6 +70,29 @@
   </section>
 
   <section id="screen-game" class="screen" hidden>
+    <!-- Header banner: the title between two chains of marbles, in the card's own colours. -->
+    <svg class="banner" viewBox="0 0 500 84" role="img" aria-label="Holiday Chain">
+      <rect x="1.5" y="1.5" width="497" height="81" rx="8" fill="#fffaf0" stroke="#1f4d3a" stroke-width="3"/>
+      <rect x="7.5" y="7.5" width="485" height="69" rx="5" fill="none" stroke="#9b1b30" stroke-width="1"/>
+      <g fill="none" stroke="#9b1b30" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+        <polyline points="31,48 64,34 97,47"/>
+        <polyline points="403,47 436,34 469,48"/>
+      </g>
+      <g fill="#fffaf0" stroke="#dccba3" stroke-width="1.5">
+        <circle cx="31" cy="48" r="15.5"/><circle cx="64" cy="34" r="15.5"/><circle cx="97" cy="47" r="15.5"/>
+        <circle cx="403" cy="47" r="15.5"/><circle cx="436" cy="34" r="15.5"/><circle cx="469" cy="48" r="15.5"/>
+      </g>
+      <use href="#i-tree" x="20.5" y="37.5" width="21" height="21" transform="rotate(-8 31 48)"/>
+      <use href="#i-tree" x="53.5" y="23.5" width="21" height="21" transform="rotate(6 64 34)"/>
+      <use href="#i-tree" x="86.5" y="36.5" width="21" height="21" transform="rotate(-4 97 47)"/>
+      <use href="#i-cane" x="392.5" y="36.5" width="21" height="21" transform="rotate(5 403 47)"/>
+      <use href="#i-cane" x="425.5" y="23.5" width="21" height="21" transform="rotate(-7 436 34)"/>
+      <use href="#i-cane" x="458.5" y="37.5" width="21" height="21" transform="rotate(9 469 48)"/>
+      <text x="250" y="49" text-anchor="middle" textLength="252" lengthAdjust="spacingAndGlyphs" font-family="Georgia, 'Iowan Old Style', 'Times New Roman', serif" font-size="34" font-style="italic" font-weight="700" fill="#1f4d3a">Holiday Chain</text>
+      <path d="M250 58l1.7 4.3 4.3 1.7-4.3 1.7-1.7 4.3-1.7-4.3-4.3-1.7 4.3-1.7z" fill="#c9962b"/>
+      <path d="M214 64h26M260 64h26" stroke="#c9962b" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+
     <header class="hud">
       <div class="stat"><span class="label">Score</span><span id="hud-score" class="value">0</span></div>
       <div id="hud-star" class="stat star-stat" hidden>

@@ -11,11 +11,13 @@
   --ink: #2c2a25;
   --cols: 8;
   --rows: 8;
-  /* The board fits the width, and also the height left after the HUD and legend. */
-  --board: min(100vw - 20px, 500px, (100vh - 236px) * var(--cols) / var(--rows));
+  /* Header banner height. It shrinks on short screens so the board keeps its room. */
+  --head: clamp(44px, 9vh, 80px);
+  /* The board fits the width, and also the height left after the banner, HUD and legend. */
+  --board: min(100vw - 20px, 500px, (100vh - 246px - var(--head)) * var(--cols) / var(--rows));
 }
 @supports (height: 100dvh) {
-  :root { --board: min(100vw - 20px, 500px, (100dvh - 236px) * var(--cols) / var(--rows)); }
+  :root { --board: min(100vw - 20px, 500px, (100dvh - 246px - var(--head)) * var(--cols) / var(--rows)); }
 }
 
 * { box-sizing: border-box; }
@@ -94,6 +96,16 @@ h2 { font-size: 1.7rem; font-style: italic; }
 }
 .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--cranberry-deep); }
 .btn:focus-visible { outline: 3px solid var(--evergreen); outline-offset: 3px; }
+
+/* --- Header banner --- */
+.banner {
+  display: block;
+  flex: none;
+  width: var(--board);
+  height: var(--head);
+  margin-bottom: 10px;
+  filter: drop-shadow(0 2px 0 var(--edge));
+}
 
 /* --- HUD --- */
 .hud {

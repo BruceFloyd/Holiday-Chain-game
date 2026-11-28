@@ -70,7 +70,8 @@ function newGame() {
   const movesParam = parseInt(params.get('moves'), 10);
   state = createGame({
     seed,
-    layout: TEST_BOARDS[params.get('board')],
+    // Own keys only: ?board=constructor must not reach an inherited property and break the round.
+    layout: Object.hasOwn(TEST_BOARDS, params.get('board') ?? '') ? TEST_BOARDS[params.get('board')] : undefined,
     moves: movesParam > 0 ? movesParam : undefined,
   });
 
