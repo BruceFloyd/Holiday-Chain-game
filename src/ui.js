@@ -8,6 +8,7 @@ import {
 import { loadBest, recordScore } from './storage.js';
 import { createWorld } from './physics.js';
 import { TEST_BOARDS } from './testBoards.js';
+import * as sound from './sound.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -227,6 +228,7 @@ function cameToRest() {
   }
   cancelDrag();
   toast('No chains left. Board reshuffled.', 'info');
+  sound.reshuffle();
   announce('No chains left. Board reshuffled.');
 }
 
@@ -354,9 +356,11 @@ boardEl.addEventListener('pointerdown', (ev) => {
   if (piece.kind === 'tile') {
     drag = { pointerId: ev.pointerId, ids: [body.id], snap: new Map([[body.id, { x: body.x, y: body.y }]]) };
     updateSelection();
+    sound.link(1);
   } else {
     drag = { pointerId: ev.pointerId, booster: body.id };
     els.get(body.id)?.classList.add('pressed');
+    sound.unlock();
   }
 });
 
@@ -368,7 +372,10 @@ boardEl.addEventListener('pointermove', (ev) => {
   for (const e of events.length ? events : [ev]) {
     changed = extendChain(marbleAt(e, state.config.dragHitScale)) || changed;
   }
-  if (changed) updateSelection();
+  if (changed) {
+    updateSelection();
+    sound.link(drag.ids.length);
+  }
 });
 
 boardEl.addEventListener('pointerup', (ev) => {
@@ -414,6 +421,7 @@ function playChain(ids, snap) {
   applyChanges(res);
   updateHud();
   toast(`+${res.points}`, 'points');
+  sound.chain(res.n);
   const spoken = [`${res.n} tiles, ${res.points} points.`];
   if (res.bonusMoves) {
     toast(`+${res.bonusMoves} Move`, 'move');
@@ -423,6 +431,7 @@ function playChain(ids, snap) {
   if (res.booster) {
     toast(`${BOOSTER_NAMES[res.booster.kind]} earned!`, 'booster', res.booster.kind);
     els.get(res.booster.id)?.classList.add('born');
+    sound.earned();
     spoken.push(`${BOOSTER_NAMES[res.booster.kind]} earned. Tap it to use it.`);
   }
   afterAction(spoken);
@@ -433,6 +442,7 @@ function useBooster(id) {
   if (!res.valid) return;
   applyChanges(res);
   updateHud();
+  sound.booster(res.kind);
   const spoken = [];
   if (res.kind === 'star') {
     toast('Double points! Chains are free.', 'booster', 'star');
@@ -457,11 +467,25 @@ function showResults() {
   $('res-new').hidden = !isNew;
   document.body.classList.remove('star-on');
   show('results');
+  sound.results(isNew);
   $('btn-again').focus();
 }
 
-$('btn-play').addEventListener('click', newGame);
-$('btn-again').addEventListener('click', newGame);
+function startRound() {
+  sound.start();
+  newGame();
+}
+$('btn-play').addEventListener('click', startRound);
+$('btn-again').addEventListener('click', startRound);
+
+// --- Sound on/off (the choice is remembered) -------------------------------------------------
+const soundBtn = $('btn-sound');
+soundBtn.setAttribute('aria-pressed', String(sound.loadSound(storage())));
+soundBtn.addEventListener('click', () => {
+  const on = sound.setSound(storage(), soundBtn.getAttribute('aria-pressed') !== 'true');
+  soundBtn.setAttribute('aria-pressed', String(on));
+  if (on) sound.link(3);
+});
 
 // Exposed for the browser test only.
 window.__holidayChain = {

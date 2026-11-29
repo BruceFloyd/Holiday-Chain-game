@@ -111,7 +111,6 @@ h2 { font-size: 1.7rem; font-style: italic; }
 .hud {
   width: var(--board);
   display: flex;
-  justify-content: space-between;
   align-items: stretch;
   gap: 8px;
   min-height: 62px;
@@ -137,6 +136,25 @@ h2 { font-size: 1.7rem; font-style: italic; }
 .star-stat .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: rgba(255, 255, 255, 0.18); }
 .star-stat .bar span { display: block; height: 100%; width: 100%; background: #f0c04a; transform-origin: left center; }
 .stat.pulse { animation: pulse 0.6s ease-out; }
+#hud-moves-box { margin-left: auto; } /* Score sits left; Moves and the sound button sit right */
+.sound-btn {
+  flex: none;
+  width: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: var(--evergreen);
+  background: var(--paper);
+  border: 1.5px solid var(--evergreen);
+  border-radius: 8px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sound-btn svg { width: 26px; height: 26px; }
+.sound-btn .slash, .sound-btn[aria-pressed="false"] .waves { display: none; }
+.sound-btn[aria-pressed="false"] { color: #7a705c; }
+.sound-btn[aria-pressed="false"] .slash { display: inline; }
+.sound-btn:focus-visible { outline: 3px solid var(--cranberry); outline-offset: 2px; }
 
 .preview {
   margin: 6px 0 4px;
