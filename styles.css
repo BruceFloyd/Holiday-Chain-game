@@ -14,10 +14,10 @@
   /* Header banner height. It shrinks on short screens so the board keeps its room. */
   --head: clamp(44px, 9vh, 80px);
   /* The board fits the width, and also the height left after the banner, HUD and legend. */
-  --board: min(100vw - 20px, 500px, (100vh - 246px - var(--head)) * var(--cols) / var(--rows));
+  --board: min(100vw - 20px, 500px, (100vh - 258px - var(--head)) * var(--cols) / var(--rows));
 }
 @supports (height: 100dvh) {
-  :root { --board: min(100vw - 20px, 500px, (100dvh - 246px - var(--head)) * var(--cols) / var(--rows)); }
+  :root { --board: min(100vw - 20px, 500px, (100dvh - 258px - var(--head)) * var(--cols) / var(--rows)); }
 }
 
 * { box-sizing: border-box; }
@@ -276,6 +276,20 @@ body.star-on .board { box-shadow: 0 0 0 3px var(--evergreen), 0 0 0 6px #f0c04a,
 }
 .legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .legend svg { width: 20px; height: 20px; padding: 2px; border-radius: 50%; background: var(--evergreen-deep); flex: none; }
+
+/* --- Credit line, on every screen --- */
+.credit {
+  flex: none;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #5c5546;
+}
+.credit .by { display: block; }
+.credit a { color: var(--evergreen); font-weight: 700; text-underline-offset: 2px; white-space: nowrap; }
+.credit a:hover { color: var(--cranberry); }
+.credit a:focus-visible { outline: 2px solid var(--cranberry); outline-offset: 2px; border-radius: 2px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
