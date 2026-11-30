@@ -113,6 +113,55 @@ h2 { font-size: 1.7rem; font-style: italic; }
 }
 .btn-link:focus-visible { outline: 3px solid var(--evergreen); outline-offset: 2px; border-radius: 6px; }
 
+/* --- High scores --- */
+.btn-small { min-width: 0; min-height: 48px; padding: 8px 22px; font-size: 1.05rem; }
+.btn-link:not([hidden]) + .btn-link { margin-top: 0; }
+.initials { margin: 0 0 14px; }
+#screen-results .greeting { padding-top: 26px; padding-bottom: 26px; }
+#screen-results .best { margin-bottom: 16px; }
+.initials label { display: block; margin-bottom: 10px; font-weight: 700; color: var(--evergreen); }
+.initials-row { display: flex; justify-content: center; align-items: center; gap: 12px; }
+.initials input {
+  width: 5.2em;
+  min-height: 48px;
+  padding: 4px 0 4px 0.3em;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--evergreen);
+  border-radius: 8px;
+}
+.initials input:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+.initials-note { margin: 8px 0 0; font-size: 0.9rem; color: var(--cranberry); }
+.initials-note:empty { display: none; }
+.scores { margin: 0 0 18px; }
+.scores h3 { margin: 0 0 8px; font-size: 1.05rem; font-style: italic; color: var(--evergreen); }
+/* Two columns, read down: 1-5 on the left, 6-10 on the right. */
+.score-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 330px;
+  display: grid;
+  grid-template-rows: repeat(5, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  column-gap: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.score-list li { display: flex; gap: 8px; padding: 4px 2px; border-bottom: 1px dotted var(--edge); text-align: left; }
+.score-list .place { width: 1.6em; text-align: right; color: #5c5546; }
+.score-list .who { font-weight: 700; letter-spacing: 0.08em; }
+.score-list .pts { margin-left: auto; }
+.score-list li.you { color: var(--cranberry); background: #fbeef0; border-radius: 4px; }
+.score-list li.you .place { color: inherit; }
+.score-list .none { grid-row: 1 / -1; display: block; border: 0; text-align: center; color: #5c5546; }
+
 /* --- Header banner --- */
 .banner {
   display: block;

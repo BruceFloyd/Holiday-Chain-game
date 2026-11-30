@@ -9,10 +9,11 @@ import { loadBest, recordScore } from './storage.js';
 import { createWorld } from './physics.js';
 import { TEST_BOARDS } from './testBoards.js';
 import * as sound from './sound.js';
+import * as board from './leaderboard.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const screens = { start: $('screen-start'), game: $('screen-game'), results: $('screen-results') };
+const screens = { start: $('screen-start'), game: $('screen-game'), results: $('screen-results'), scores: $('screen-scores') };
 const boardEl = $('board');
 const piecesEl = $('pieces');
 const lineEl = $('chain-line');
@@ -479,7 +480,96 @@ function showResults() {
   show('results');
   sound.results(isNew);
   $('btn-again').focus();
+  offerPlace(state);
 }
+
+// --- High scores (shared, kept on the server) -------------------------------------------------
+const initialsForm = $('initials-form');
+const initialsInput = $('initials-input');
+const initialsNote = $('initials-note');
+
+/** Fill a list element with the scores. `rank` (1-based) marks the player's own row. */
+function renderScores(listEl, scores, rank = null) {
+  listEl.textContent = '';
+  if (!scores.length) {
+    const li = document.createElement('li');
+    li.className = 'none';
+    li.textContent = 'No scores yet. Be the first!';
+    listEl.append(li);
+    return;
+  }
+  scores.forEach((entry, i) => {
+    const li = document.createElement('li');
+    if (i + 1 === rank) li.className = 'you';
+    for (const [cls, text] of [['place', `${i + 1}.`], ['who', entry.name], ['pts', entry.score]]) {
+      const span = document.createElement('span');
+      span.className = cls;
+      span.textContent = text;
+      li.append(span);
+    }
+    listEl.append(li);
+  });
+}
+
+/** On the results card: show the list, and ask for initials when this round earned a place. */
+async function offerPlace(round) {
+  initialsForm.hidden = true;
+  $('res-board').hidden = true;
+  initialsNote.textContent = '';
+  const scores = await board.fetchScores();
+  // The player may have started another round, or left, while the list was on its way.
+  if (!scores || round !== state || screens.results.hidden) return;
+  renderScores($('res-list'), scores);
+  $('res-board').hidden = false;
+  if (round.scoreSaved || !board.qualifies(scores, round.score)) return;
+  initialsInput.value = board.loadInitials(storage());
+  $('btn-save').disabled = false;
+  initialsForm.hidden = false;
+}
+
+initialsInput.addEventListener('input', () => {
+  initialsInput.value = board.cleanInitials(initialsInput.value);
+});
+
+initialsForm.addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const round = state;
+  const name = board.cleanInitials(initialsInput.value);
+  if (!name) {
+    initialsNote.textContent = 'Type 1 to 3 letters.';
+    initialsInput.focus();
+    return;
+  }
+  if (round.scoreSaved) return;
+  $('btn-save').disabled = true;
+  initialsNote.textContent = 'Saving…';
+  try {
+    const saved = await board.submitScore(name, round.score);
+    round.scoreSaved = true;
+    board.saveInitials(storage(), name);
+    if (round !== state) return;
+    initialsForm.hidden = true;
+    renderScores($('res-list'), saved.scores, saved.rank);
+    announce(saved.rank ? `Saved. You are number ${saved.rank} on the high score list.` : 'Score saved.');
+    $('btn-again').focus();
+  } catch (err) {
+    $('btn-save').disabled = false;
+    initialsNote.textContent = err.message;
+  }
+});
+
+async function showScores() {
+  $('scores-list').textContent = '';
+  $('scores-note').textContent = 'Loading…';
+  show('scores');
+  $('btn-back').focus();
+  const scores = await board.fetchScores();
+  if (screens.scores.hidden) return;
+  $('scores-note').textContent = scores ? '' : 'The high score list is not available right now.';
+  if (scores) renderScores($('scores-list'), scores);
+}
+$('btn-scores').addEventListener('click', showScores);
+$('btn-back').addEventListener('click', () => showMenu());
 
 function startRound() {
   sound.start();
@@ -505,6 +595,8 @@ function openMenu() {
     setAside = true;
   } else if (!screens.results.hidden) {
     sound.start(); // cuts the results tune short
+  } else if (!screens.scores.hidden) {
+    // back to the menu
   } else {
     if (setAside) resumeRound(); // Escape on the menu goes back to the round
     return;

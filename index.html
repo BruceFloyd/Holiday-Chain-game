@@ -88,6 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p class="instruction">Drag through 3 or more matching icons. Make longer chains to earn boosters.</p>
       <button id="btn-play" class="btn" type="button">Play</button>
       <button id="btn-new" class="btn-link" type="button" hidden>Start a new round</button>
+      <button id="btn-scores" class="btn-link" type="button">High scores</button>
     </div>
   </section>
 
@@ -157,7 +158,34 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       <p id="res-new" class="new-best" hidden>New personal best!</p>
       <p class="rule" aria-hidden="true">&#10022;</p>
       <p class="best">Personal best: <strong id="res-best">0</strong></p>
+
+      <form id="initials-form" class="initials" hidden novalidate>
+        <label for="initials-input">You made the top 10! Add your initials:</label>
+        <div class="initials-row">
+          <input id="initials-input" name="initials" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="initials-note">
+          <button id="btn-save" class="btn btn-small" type="submit">Save</button>
+        </div>
+        <p id="initials-note" class="initials-note" role="status"></p>
+      </form>
+      <div id="res-board" class="scores" hidden>
+        <h3>High Scores</h3>
+        <ol id="res-list" class="score-list"></ol>
+      </div>
+
       <button id="btn-again" class="btn" type="button">Play Again</button>
+    </div>
+  </section>
+
+  <section id="screen-scores" class="screen card-screen" hidden>
+    <div class="greeting">
+      <p class="eyebrow">This season&rsquo;s best</p>
+      <h2>High Scores</h2>
+      <p class="rule" aria-hidden="true">&#10022;</p>
+      <div class="scores">
+        <ol id="scores-list" class="score-list"></ol>
+        <p id="scores-note" class="initials-note" role="status"></p>
+      </div>
+      <button id="btn-back" class="btn" type="button">Back</button>
     </div>
   </section>
 
