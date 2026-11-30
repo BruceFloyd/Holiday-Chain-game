@@ -36,16 +36,26 @@ let restPending = false; // the pile moved and its "came to rest" work has not r
 const els = new Map(); // piece id -> element
 
 // --- Clock: monotonic, and paused while the tab is hidden so the Star does not run out unseen.
+// It also stops while the round is set aside for the menu. Each reason holds the clock on its own.
 let pausedTotal = 0;
-let hiddenAt = null;
-const now = () => (hiddenAt ?? performance.now()) - pausedTotal;
+let heldAt = null;
+const holds = new Set();
+const now = () => (heldAt ?? performance.now()) - pausedTotal;
+function holdClock(why) {
+  if (!holds.size) heldAt = performance.now();
+  holds.add(why);
+}
+function releaseClock(why) {
+  if (!holds.delete(why) || holds.size) return;
+  pausedTotal += performance.now() - heldAt;
+  heldAt = null;
+}
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
-    hiddenAt = performance.now();
+    holdClock('hidden');
     cancelDrag();
-  } else if (hiddenAt !== null) {
-    pausedTotal += performance.now() - hiddenAt;
-    hiddenAt = null;
+  } else {
+    releaseClock('hidden');
   }
 });
 
@@ -475,8 +485,54 @@ function startRound() {
   sound.start();
   newGame();
 }
-$('btn-play').addEventListener('click', startRound);
-$('btn-again').addEventListener('click', startRound);
+
+// --- Menu: Escape sets the round aside and shows the start card, which says how to play -------
+let setAside = false; // a round is waiting behind the start card
+const playBtn = $('btn-play');
+
+function showMenu() {
+  playBtn.textContent = setAside ? 'Resume' : 'Play';
+  $('btn-new').hidden = !setAside;
+  show('start');
+  playBtn.focus();
+}
+
+function openMenu() {
+  if (!screens.game.hidden) {
+    if (state.over) return; // the round has ended and its results are on their way
+    cancelDrag();
+    holdClock('menu');
+    setAside = true;
+  } else if (!screens.results.hidden) {
+    sound.start(); // cuts the results tune short
+  } else {
+    if (setAside) resumeRound(); // Escape on the menu goes back to the round
+    return;
+  }
+  showMenu();
+}
+
+function resumeRound() {
+  setAside = false;
+  releaseClock('menu');
+  sound.unlock();
+  show('game');
+}
+
+function freshRound() {
+  setAside = false;
+  releaseClock('menu');
+  startRound();
+}
+
+playBtn.addEventListener('click', () => (setAside ? resumeRound() : freshRound()));
+$('btn-new').addEventListener('click', freshRound);
+$('btn-again').addEventListener('click', freshRound);
+document.addEventListener('keydown', (ev) => {
+  if (ev.key !== 'Escape' || ev.repeat || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  ev.preventDefault();
+  openMenu();
+});
 
 // --- Sound on/off (the choice is remembered) -------------------------------------------------
 const soundBtn = $('btn-sound');
